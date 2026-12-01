@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <link rel="stylesheet" type="text/css" href="./3d/Qgis2threejs.css">
+
+        </style>
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "./3d/three/three.module.js",
+                "three/addons/": "./3d/three/",
+                "lib/": "./3d/"
+            }
+        }
+        </script>
+        <script defer src="./3d/proj4js/proj4.js"></script>
+        <script defer src="./3d/tweenjs/tween.js"></script>
+        <script defer src="./3d/dat-gui/dat.gui.js"></script>
+        <title></title>
+    </head>
+    <body class="mode-2d">
+        <div class="mode-switch">
+            <button id="btn2d" class="active" type="button">Peta 2D</button>
+            <button id="btn3d" type="button">3D View</button>
+        </div>
+
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+
+        <div id="view3d-wrapper">
+            <div id="view"></div>
+            <div id="popup">
+                <div id="closebtn">&times;</div>
+                <div id="popupbar"></div>
+                <div id="popupbody">
+                    <div id="popupcontent"></div>
+                    <div id="queryresult">
+                        <table id="qr_coords_table">
+                            <caption>Clicked coordinates <div id="zoomtopoint" class="action-zoom zoombtn"></div></caption>
+                            <tr><td id="qr_coords"></td></tr>
+                        </table>
+                        <table id="qr_layername_table">
+                            <caption>Layer <div id="zoomtolayer" class="action-zoom zoombtn"></div></caption>
+                            <tr><td id="qr_layername"></td></tr>
+                        </table>
+                        <table id="qr_attrs_table"><caption>Attributes</caption></table>
+                        <div id="orbitbtn" class="action-btn action-orbit">Orbit</div>
+                        <div id="measurebtn" class="action-btn">Measure distance</div>
+                    </div>
+                    <div id="help">
+                        <h1>Current View URL</h1>
+                        <div><input id="urlbox" type="text"></div>
+                        <div id="usage"></div>
+                        <h1>About</h1>
+                        <div id="about"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="progress"><div id="progressbar"></div></div>
+            <div id="header"></div>
+            <div id="footer"></div>
+            <div id="narrativebox" class="ef1">
+                <div id="narbody"></div>
+                <div id="nextbtn"></div>
+            </div>
+        </div>
+
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/KPALL_0.js"></script>
+        <script src="styles/KPALL_0_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>
+        <script src="./custom_code/custom.js"></script>
+
+        <script type="module">
+            import { app, conf, gui, modules } from "./3d/Qgis2threejs.js";
+            import "./3d/gui_dat.js";
+            import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+            modules["OrbitControls"] = OrbitControls;
+            import { MapControls } from "three/addons/controls/MapControls.js";
+            modules["MapControls"] = MapControls;
+            import { ViewHelper } from "three/addons/helpers/ViewHelper.js";
+            modules["ViewHelper"] = ViewHelper;
+            import { OutlineEffect } from "three/addons/effects/OutlineEffect.js";
+            modules["OutlineEffect"] = OutlineEffect;
+
+            conf.coord.latlon = true;
+            conf.animation.enabled = true;
+            conf.animation.startOnLoad = true;
+            conf.northArrow.enabled = true;
+            conf.northArrow.color = 0xe22329;
+
+            const container = document.getElementById("view");
+            let sceneLoaded = false;
+
+            app.init(container);
+
+            app.addEventListener("sceneLoaded", () => {
+                if (conf.gui.customPlane) {
+                    gui.dat.initCustomPlaneFolder(undefined, undefined);
+                }
+            });
+
+            function getMapInstance() {
+                return window.map || null;
+            }
+
+            function refresh2DMap() {
+                const olMap = getMapInstance();
+                if (olMap && typeof olMap.updateSize === "function") {
+                    olMap.updateSize();
+                }
+            }
+
+            function load3DSceneIfNeeded() {
+                if (sceneLoaded) {
+                    app.setCanvasSize(container.clientWidth, container.clientHeight);
+                    return;
+                }
+                sceneLoaded = true;
+                app.loadSceneFile("./3d/data/WEBGIS3D/index/scene.json").then((scene) => {
+                    app.start();
+                    gui.dat.initLayersFolder(scene);
+                    app.setCanvasSize(container.clientWidth, container.clientHeight);
+                });
+            }
+
+            const btn2d = document.getElementById("btn2d");
+            const btn3d = document.getElementById("btn3d");
+            const mapEl = document.getElementById("map");
+            const view3dEl = document.getElementById("view3d-wrapper");
+
+            btn2d.addEventListener("click", () => {
+                btn2d.classList.add("active");
+                btn3d.classList.remove("active");
+                document.body.classList.add("mode-2d");
+                view3dEl.style.display = "none";
+                mapEl.style.display = "block";
+                refresh2DMap();
+            });
+
+            btn3d.addEventListener("click", () => {
+                btn3d.classList.add("active");
+                btn2d.classList.remove("active");
+                document.body.classList.remove("mode-2d");
+                mapEl.style.display = "none";
+                view3dEl.style.display = "block";
+                load3DSceneIfNeeded();
+            });
+
+            window.addEventListener("resize", () => {
+                if (view3dEl.style.display !== "none") {
+                    app.setCanvasSize(container.clientWidth, container.clientHeight);
+                } else {
+                    refresh2DMap();
+                }
+            });
+        </script>
+    </body>
+</html>

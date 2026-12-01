@@ -1,0 +1,1 @@
+window.OGIS_LAYER_MANIFEST = {"version":1,"generator":"qgis2web","mapFormat":"openlayers","projectTitle":"project","nextPermalink":2,"layers":[{"qgisId":"KPALL_d47cb1bd_9be2_4c54_ba99_45d102abf214","permalink":"001","dataHash":"sha256:8b9cbdb7a0dd32a93afb703331c20cec370acb18a5b673f1b97fb9c41244bb2d","pbfHash":null,"pbfOptions":null,"outputKey":"KPALL_0"}]};
