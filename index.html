@@ -1,180 +1,566 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="stylesheet" href="./resources/ol.css">
-        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
-        <link rel="stylesheet" href="./resources/qgis2web.css">
-        <link rel="stylesheet" type="text/css" href="./3d/Qgis2threejs.css">
-        <link rel="stylesheet" href="./style.css">
-        <link rel="stylesheet" href="./custom_code/custom.css">
-        <script type="importmap">
-        {
-            "imports": {
-                "three": "./3d/three/three.module.js",
-                "three/addons/": "./3d/three/",
-                "lib/": "./3d/"
-            }
-        }
-        </script>
-        <script defer src="./3d/proj4js/proj4.js"></script>
-        <script defer src="./3d/tweenjs/tween.js"></script>
-        <script defer src="./3d/dat-gui/dat.gui.js"></script>
-        <title></title>
-    </head>
-    <body class="mode-2d">
-        <div class="mode-switch">
-            <button id="btn2d" class="active" type="button">Peta 2D</button>
-            <button id="btn3d" type="button">3D View</button>
-        </div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Kabupaten Kulon Progo</title>
+ 
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+    <!-- CSS Custom -->
+    <link rel="stylesheet" href="assets/css/style.css">
 
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="assets/images/Logo.png" width="45" alt="Logo kulon Progo">
+            <div class="ms-2">
+                <strong>Kabupaten Kulon Progo</strong>
+                <small class="d-block">Regency Information Portal</small>
             </div>
+        </a>
+ 
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuNavbar"
+            aria-controls="menuNavbar"
+            aria-expanded="false"
+            aria-label="Buka navigasi">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+ 
+        <div class="collapse navbar-collapse" id="menuNavbar">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="profil.html">Profil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="peta.html">Peta</a>
+                </li>
+            </ul>
         </div>
+    </div>
+</nav>
 
-        <div id="view3d-wrapper">
-            <div id="view"></div>
-            <div id="popup">
-                <div id="closebtn">&times;</div>
-                <div id="popupbar"></div>
-                <div id="popupbody">
-                    <div id="popupcontent"></div>
-                    <div id="queryresult">
-                        <table id="qr_coords_table">
-                            <caption>Clicked coordinates <div id="zoomtopoint" class="action-zoom zoombtn"></div></caption>
-                            <tr><td id="qr_coords"></td></tr>
-                        </table>
-                        <table id="qr_layername_table">
-                            <caption>Layer <div id="zoomtolayer" class="action-zoom zoombtn"></div></caption>
-                            <tr><td id="qr_layername"></td></tr>
-                        </table>
-                        <table id="qr_attrs_table"><caption>Attributes</caption></table>
-                        <div id="orbitbtn" class="action-btn action-orbit">Orbit</div>
-                        <div id="measurebtn" class="action-btn">Measure distance</div>
+<!-- ROLLING TEKS -->
+<div class="rolling-text-bar">
+    <div class="rolling-text-track">
+<span>SELAMAT DATANG DI PORTAL INFORMASI KABUPATEN KULON PROGO !! &nbsp;•&nbsp;  MARI KITA BUDAYAKAN GERAKAN ANTI KORUPSI MELALUI JUMAT BERSEPEDA KAKA (JUJUR, MANDIRI, TANGGUNGJAWAB, BERANI, SEDERHANA, PEDULI, DISIPLIN, ADIL, DAN KERJA KERAS)  &nbsp;•&nbsp; BERSAMA WUJUDKAN KULON PROGO YANG BINANGUN (BERIMAN, INDAH, NUHONI, AMAN, NALAR, GUYUB, ULET, DAN NYAMAN) 
+</span>
+    </div>
+</div>
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+ 
+            <!-- KOLOM KIRI: TEKS -->
+            <div class="col-lg-6 hero-content">
+ 
+                <span class="hero-label">
+                    SELAMAT DATANG DI
+                </span>
+ 
+                <h1>
+                    Kabupaten<br>
+                    Kulon Progo
+                </h1>
+ 
+                <p>
+Temukan akses informasi yang cepat dan akurat seputar layanan publik, potensi daerah, serta program strategis pembangunan Kabupaten Kulon Progo - mulai dari pengembangan kawasan aerotropolis, industri kreatif, hingga pariwisata berkelanjutan berbasis pemberdayaan masyarakat.
+                </p>
+ 
+                <a href="profil.html" class="btn-hero">
+                    Profil Kabupaten
+                    <span>→</span>
+                </a>
+ 
+            </div>
+ 
+            <!-- KOLOM KANAN: FOTO SEKOLAH -->
+            <div class="col-lg-6 hero-image">
+                <img
+                    src="assets/images/Hero.png"
+                    alt="Hero"
+                >
+            </div>
+ 
+        </div>
+    </div>
+</section>
+<!-- AKHIR HERO SECTION -->
+
+<!-- STATISTIK WILAYAH -->
+<section class="statistics-section">
+    <div class="container">
+ 
+        <!-- JUDUL STATISTIK -->
+        <div class="section-heading">
+            <h2>Statistik Wilayah</h2>
+            <p>Informasi singkat Kabupaten Kulon Progo</p>
+        </div>
+ 
+        <!-- KARTU STATISTIK -->
+        <div class="row g-4">
+ 
+            <!-- KARTU 1: SISWA -->
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
                     </div>
-                    <div id="help">
-                        <h1>Current View URL</h1>
-                        <div><input id="urlbox" type="text"></div>
-                        <div id="usage"></div>
-                        <h1>About</h1>
-                        <div id="about"></div>
+                    <h3>445.318 Jiwa</h3>
+                    <p>Jumlah Penduduk</p>
+                </div>
+            </div>
+ 
+            <!-- KARTU 2: GURU -->
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-buildings-fill"></i>
+                    </div>
+                    <h3>12</h3>
+                    <p>Jumlah Kapanewon
+                    </p>
+                </div>
+            </div>
+ 
+            <!-- KARTU 3: ROMBEL -->
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-buildings"></i>
+                    </div>
+                    <h3>88</h3>
+                    <p>Jumlah Kalurahan/Desa</p>
+                </div>
+            </div>
+ 
+            <!-- KARTU 4: AKREDITASI -->
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-flag"></i>
+                    </div>
+                    <h3>58.627,5 Ha</h3>
+                    <p>Luas Wilayah</p>
+                </div>
+            </div>
+ 
+        </div>
+    </div>
+</section>
+<!-- AKHIR STATISTIK SEKOLAH -->
+
+<!-- BERITA TERBARU -->
+<section class="news-section">
+    <div class="container">
+ 
+        <!-- JUDUL SECTION -->
+        <div class="section-heading">
+            <h2>Berita dan Kegiatan</h2>
+            <p>Informasi dan aktivitas terbaru Kabupaten Kulon Progo</p>
+        </div>
+ 
+        <div class="row g-4">
+ 
+            <!-- BERITA 1: PERTIKA -->
+            <div class="col-lg-4 col-md-6">
+                <div class="news-card">
+                    <img src="assets/images/berita-1.jpg"
+                         alt="Kegiatan PERTIKA 2026">
+ 
+                    <div class="news-content">
+                        <span class="news-date">15 November 2026</span>
+                        <h5>Ratusan Pelaku Wisata Nusantara Jelajahi Glagah, Dorong Promosi dan Ekonomi Lokal Kulon Progo </h5>
+                        <p>
+                        Sekitar 300 pelaku pariwisata dari berbagai daerah di Indonesia berkumpul dalam ajang Touring P3J 
+                        Jelajah Kelok 23 Paguyuban Penggiat Pariwisata Yogyakarta ke-4 di kawasan Laguna Barat Pantai Glagah, 
+                        Kapanewon Temon, Kabupaten Kulon Progo, Minggu (15/11/2026)...
+                        </p>
+                        <a href="berita-1.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="news-link">
+                            Baca Selengkapnya →
+                        </a>
                     </div>
                 </div>
             </div>
-            <div id="progress"><div id="progressbar"></div></div>
-            <div id="header"></div>
-            <div id="footer"></div>
-            <div id="narrativebox" class="ef1">
-                <div id="narbody"></div>
-                <div id="nextbtn"></div>
+ 
+            <!-- BERITA 2: ADIWIYATA -->
+            <div class="col-lg-4 col-md-6">
+                <div class="news-card">
+                    <img src="assets/images/berita-2.jpg"
+                         alt="Aksi peduli lingkungan Tim Adiwiyata">
+ 
+                    <div class="news-content">
+                        <span class="news-date">13 November 2026</span>
+                        <h5>Tani Lestari Festival 2026 Angkat Semangat Srawung Tani Demi Kedaulatan Pangan</h5>
+                        <p>
+                        KULON PROGO — Jogja Agro Park, Kabupaten Kulon Progo, menjadi lokasi perhelatan Tani Lestari 
+                        Festival tahun 2026 yang diselenggarakan pada Jumat, (13/11/2026). Mengusung tema besar 
+                        “Srawung Tani Festival: Nyawiji Dadi Siji lan Murakabi”, kegiatan ini sukses menyedot 
+                        perhatian berbagai kalangan, mulai dari petani, pelaku UMKM, hingga generasi muda...
+                        </p>
+                        <a href="https://www.smk2-yk.sch.id/berita/peringati-hari-lingkungan-hidup-sedunia-2025-tim-adiwiyata-smkn-2-yogya-gelar-aksi-bersih-lingkungan-sekolah-dan-bersih-sungai"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="news-link">
+                            Baca Selengkapnya →
+                        </a>
+                    </div>
+                </div>
             </div>
+ 
+            <!-- BERITA 3: MITSUBISHI -->
+            <div class="col-lg-4 col-md-6">
+                <div class="news-card">
+                    <img src="assets/images/berita-3.jpg"
+                         alt="Kompetisi Mitsubishi Technical Skill Contest">
+ 
+                    <div class="news-content">
+                        <span class="news-date">13 November 2026</span>
+                        <h5>Perkuat Kepedulian Lingkungan dan Ekonomi Lokal, Fun Walk dan Gebyar UMKM Meriahkan HUT ke-55 KORPRI Kulon Progo </h5>
+                        <p>
+                            Kulon Progo – Peringatan Hari Ulang Tahun (HUT) ke-55 Korps Pegawai Republik Indonesia (KORPRI) 
+                            Kabupaten Kulon Progo diisi dengan kegiatan yang memadukan olahraga, kepedulian lingkungan, dan 
+                            pemberdayaan ekonomi masyarakat. Melalui kegiatan _Fun Walk_ dan Gebyar UMKM yang digelar di 
+                            kawasan Alun-alun Wates, Jumat (13/11/2026)...
+                        </p>
+                        <a href="https://www.smk2-yk.sch.id/berita/smkn-2-yogyakarta-raih-4-medali-dalam-lomba-mitsubishi-technical-skill-contest-2025"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="news-link">
+                            Baca Selengkapnya →
+                        </a>
+                    </div>
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- TOMBOL SEMUA BERITA -->
+        <div class="text-center mt-4">
+            <a href="https://pemkab.kulonprogokab.go.id/publikasi/berita"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-news">
+                Lihat Semua Berita →
+            </a>
+        </div>
+ 
+    </div>
+</section>
+<!-- AKHIR BERITA TERBARU -->
+
+<!-- PROGRAM KEAHLIAN -->
+<section class="program-section">
+    <div class="container">
+ 
+        <!-- JUDUL SECTION -->
+        <div class="section-heading">
+            <h2>Program Pemerintahan</h2>
+            <p>Program Unggulan Yang Dijalankan Oleh Pemerintah Kabupaten Kulon Progo</p>
+        </div>
+ 
+        <div class="row g-4">
+ 
+            <!-- PROGRAM 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-car-front-fill"></i>
+                    </div>
+                    <h5>Pengembangan Kawasan Selatan Sebagai pusat aerotropolis dan Perkotaan Wates</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-building-fill-gear"></i>
+                    </div>
+                    <h5>Pengembangan Kawasan Tengah Difokuskan untuk peruntukan kawasan industri dan ekonomi kreatif.</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-suitcase-fill"></i>
+                    </div>
+                    <h5>Pengembangan Kawasan Utara Diprioritaskan sebagai wilayah pariwisata berkelanjutan berbasis alam, budaya, dan pemberdayaan masyarakat</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h5>Pengembangan Smart Agriculture</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-palette-fill"></i>
+                    </div>
+                    <h5>Program Padat Karya</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-bank"></i>
+                    </div>
+                    <h5>Sekolah Rakyat Terpadu (SRT) 1 Kulon Progo</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 7 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h5>Program Satria Muda (Bimakarta)</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 8 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-pc-display"></i>
+                    </div>
+                    <h5>Piloting Perlinsos Digital</h5>
+                </div>
+            </div>
+ 
+            <!-- PROGRAM 9 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="bi bi-globe-asia-australia"></i>
+                    </div>
+                    <h5>Penyaluran Bantuan & Inovasi Lain</h5>
+                </div>
+            </div>
+ 
+        </div>
+    </div>
+</section>
+<!-- AKHIR PROGRAM KEAHLIAN -->
+
+<!-- SAMBUTAN KEPALA SEKOLAH -->
+<section class="principal-section">
+    <div class="container">
+ 
+        <div class="row align-items-center g-4">
+ 
+            <!-- FOTO KEPALA SEKOLAH -->
+            <div class="col-lg-5">
+                <div class="principal-image">
+                    <img src="assets/images/bupati.jpg"
+                         alt="Drs. Moh Rokhis - Kepala SMKN 2 Yogyakarta">
+                </div>
+            </div>
+ 
+            <!-- ISI SAMBUTAN -->
+            <div class="col-lg-7">
+                <div class="principal-content">
+ 
+                    <span class="principal-label">
+                        SAMBUTAN BUPATI
+                    </span>
+ 
+                    <h2>
+                        Selamat Datang di
+                        <span>Portal Kulon Progo</span>
+                    </h2>
+ 
+                    <p>
+                        Kehadiran website ini merupakan wujud komitmen kami dalam menghadirkan tata kelola pemerintahan yang transparan, akuntabel, dan responsif. Di era digital saat ini, akses informasi yang cepat dan akurat adalah hak seluruh lapisan masyarakat.
+ 
+                    <p>
+                        Melalui platform ini, kami menyajikan informasi terpadu terkait program pembangunan, layanan publik, dan potensi daerah. Kulon Progo tidak hanya kaya akan pesona alam Perbukitan Menoreh dan warisan budaya yang luhur, tetapi kini juga terus melesat sebagai gerbang utama Yogyakarta melalui kehadiran Bandara Internasional Yogyakarta (YIA). Semangat "Bela dan Beli Kulon Progo" juga terus kami gaungkan untuk mendorong kemandirian dan kesejahteraan ekonomi lokal..
+                    </p>
+ 
+                    <p>
+                        Kami berharap website ini menjadi jembatan interaktif yang mendekatkan pemerintah dengan warga, serta menjadi jendela informasi yang menarik bagi wisatawan dan investor. Partisipasi aktif, kritik, dan saran dari seluruh elemen masyarakat sangat kami nantikan demi penyempurnaan pembangunan daerah.
+                    </p>
+ 
+                    <div class="principal-identity">
+                        <h4>Dr. R. Agung Setyawan, S.T., M.Sc., M.M.</h4>
+                        <p>Bupati Kulon Progo</p>
+                    </div>
+ 
+                </div>
+            </div>
+ 
+        </div>
+    </div>
+</section>
+<!-- AKHIR SAMBUTAN KEPALA SEKOLAH -->
+
+<!-- GALERI KABUPATEN -->
+
+<section class="gallery-section">
+    <div class="container">
+ 
+        <!-- JUDUL GALERI -->
+        <div class="section-heading">
+            <h2>Galeri Kegiatan Kabupaten</h2>
+            <p>Dokumentasi aktivitas dan kreativitas
+               warga Kabupaten Kulon Progo</p>
+        </div>
+ 
+        <div class="row g-4">
+ 
+            <!-- FOTO 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-1.jpeg"
+
+                         alt="Festival Kebudayaan">
+                    <div class="gallery-caption">
+
+                        <h5>Festival Kebudayaan</h5>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- FOTO 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-2.jpg"
+
+                         alt="Upacara Hari Besar">
+                    <div class="gallery-caption">
+
+                        <h5>Upacara Hari Besar</h5>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- FOTO 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-3.jpg"
+                         alt="Kegiatan kirab budaya">
+                    <div class="gallery-caption">
+
+                        <h5>Kirab Budaya Binangun</h5>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- FOTO 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-4.jpg"
+
+                         alt="Dokumentasi Pembangunan Daerah">
+                    <div class="gallery-caption">
+
+                        <h5>Pembangunan Daerah</h5>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- FOTO 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-5.jpeg"
+
+                         alt="Kegiatan Sosial">
+                    <div class="gallery-caption">
+
+                        <h5>Kegiatan Sosial</h5>
+                    </div>
+                </div>
+            </div>
+  
+            <!-- FOTO 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-card">
+                    <img src="assets/images/galeri-6.jpg"
+
+                         alt="Ekonomi UMKM dan Pariwisata">
+                    <div class="gallery-caption">
+
+                        <h5>Ekonomi UMKM dan Pariwisata</h5>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- AKHIR GALERI KABUPATEN -->
+
+ <!-- VIDEO PENGENALAN -->
+<section class="video-section">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Video Pengenalan Kabupaten Kulon Progo</h2>
+            <p>Mengenal lebih dekat potensi, budaya, dan pesona Kabupaten Kulon Progo</p>
         </div>
 
-        <script src="resources/qgis2web_expressions.js"></script>
-        <script src="./resources/functions.js"></script>
-        <script src="./resources/ol.js"></script>
-        <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="resources/olms.js"></script>
-        <script src="layers/KPALL_0.js"></script>
-        <script src="styles/KPALL_0_style.js"></script>
-        <script src="./layers/layers.js" type="text/javascript"></script> 
-        <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>
-        <script src="./custom_code/custom.js"></script>
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="video-wrapper">
+                    <div class="ratio ratio-16x9">
+                        <iframe
+    src="https://www.youtube-nocookie.com/embed/g4eiJg8Xg5A"
+    title="Mengenal Kabupaten Kulonprogo"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- AKHIR VIDEO PENGENALAN -->
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+ 
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container text-center">
+        <p class="mb-0">
+            &copy; 2026 Pemerintah Kabupaten Kulon Progo |
+            Website Portal Berbasis SIG
+        </p>
+    </div>
 
-        <script type="module">
-            import { app, conf, gui, modules } from "./3d/Qgis2threejs.js";
-            import "./3d/gui_dat.js";
-            import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-            modules["OrbitControls"] = OrbitControls;
-            import { MapControls } from "three/addons/controls/MapControls.js";
-            modules["MapControls"] = MapControls;
-            import { ViewHelper } from "three/addons/helpers/ViewHelper.js";
-            modules["ViewHelper"] = ViewHelper;
-            import { OutlineEffect } from "three/addons/effects/OutlineEffect.js";
-            modules["OutlineEffect"] = OutlineEffect;
-
-            conf.coord.latlon = true;
-            conf.animation.enabled = true;
-            conf.animation.startOnLoad = true;
-            conf.northArrow.enabled = true;
-            conf.northArrow.color = 0xe22329;
-
-            const container = document.getElementById("view");
-            let sceneLoaded = false;
-
-            app.init(container);
-
-            app.addEventListener("sceneLoaded", () => {
-                if (conf.gui.customPlane) {
-                    gui.dat.initCustomPlaneFolder(undefined, undefined);
-                }
-            });
-
-            function getMapInstance() {
-                return window.map || null;
-            }
-
-            function refresh2DMap() {
-                const olMap = getMapInstance();
-                if (olMap && typeof olMap.updateSize === "function") {
-                    olMap.updateSize();
-                }
-            }
-
-            function load3DSceneIfNeeded() {
-                if (sceneLoaded) {
-                    app.setCanvasSize(container.clientWidth, container.clientHeight);
-                    return;
-                }
-                sceneLoaded = true;
-                app.loadSceneFile("./3d/data/WEBGIS3D/index/scene.json").then((scene) => {
-                    app.start();
-                    gui.dat.initLayersFolder(scene);
-                    app.setCanvasSize(container.clientWidth, container.clientHeight);
-                });
-            }
-
-            const btn2d = document.getElementById("btn2d");
-            const btn3d = document.getElementById("btn3d");
-            const mapEl = document.getElementById("map");
-            const view3dEl = document.getElementById("view3d-wrapper");
-
-            btn2d.addEventListener("click", () => {
-                btn2d.classList.add("active");
-                btn3d.classList.remove("active");
-                document.body.classList.add("mode-2d");
-                view3dEl.style.display = "none";
-                mapEl.style.display = "block";
-                refresh2DMap();
-            });
-
-            btn3d.addEventListener("click", () => {
-                btn3d.classList.add("active");
-                btn2d.classList.remove("active");
-                document.body.classList.remove("mode-2d");
-                mapEl.style.display = "none";
-                view3dEl.style.display = "block";
-                load3DSceneIfNeeded();
-            });
-
-            window.addEventListener("resize", () => {
-                if (view3dEl.style.display !== "none") {
-                    app.setCanvasSize(container.clientWidth, container.clientHeight);
-                } else {
-                    refresh2DMap();
-                }
-            });
-        </script>
-    </body>
+</footer>
+</body>
 </html>
